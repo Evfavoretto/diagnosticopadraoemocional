@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diagnóstico do Padrão Emocional</title>
+  <meta name="description" content="Diagnóstico do Padrão Emocional: descubra qual padrão inconsciente está sabotando seus relacionamentos — mesmo depois da sua liberdade financeira." />
+  <style>
+    :root{
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #101828;
+      --muted: #475467;
+      --line: #e4e7ec;
+      --accent: #0f766e;
+      --accent2:#115e59;
+      --shadow: 0 10px 30px rgba(16,24,40,.08);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 65%);
+      color: var(--text);
+    }
+    .wrap{
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 60px;
+    }
+    .hero{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 16px;
+    }
+    h1{
+      font-size: 22px;
+      margin: 0 0 10px;
+      letter-spacing: .2px;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.5;
+      margin: 0 0 14px;
+    }
+    .lead{
+      font-size: 15px;
+      line-height: 1.55;
+      margin: 0 0 12px;
+    }
+    .block{
+      margin-top: 14px;
+      padding: 14px 14px;
+      border: 1px dashed #bfe7e3;
+      background: #f1fbfa;
+      border-radius: 16px;
+    }
+    .block h2{
+      font-size: 15px;
+      margin: 0 0 8px;
+      color: #0b3b37;
+    }
+    .block p{
+      margin: 0 0 10px;
+      color: #0b3b37;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+    .pill{
+      display:inline-block;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #e7f7f5;
+      border: 1px solid #bfe7e3;
+      color: #0b3b37;
+      margin-top: 6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .btn{
+      appearance:none;
+      border:none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      color:#fff;
+      box-shadow: 0 10px 18px rgba(15,118,110,.18);
+    }
+    .btn-ghost{
+      background:#fff;
+      border:1px solid var(--line);
+      color: var(--text);
+    }
+
+    .section{
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .section-head{
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .section-head h3{
+      margin:0;
+      font-size: 15px;
+    }
+    .hint{
+      margin:0;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    form{
+      padding: 12px 10px 6px;
+    }
+
+    .q{
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .q:last-child{border-bottom:none}
+    .q-title{
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.35;
+      margin: 0 0 10px;
+    }
+    .options{
+      display:grid;
+      gap:10px;
+    }
+    label.opt{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding: 12px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      cursor:pointer;
+      transition: transform .05s ease, border-color .15s ease, background .15s ease;
+    }
+    label.opt:active{transform: scale(.995)}
+    input[type="radio"]{
+      margin-top: 2px;
+      transform: scale(1.1);
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+    .opt b{
+      display:inline-block;
+      min-width: 22px;
+    }
+    .opt span{
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .footer{
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--line);
+      display:grid;
+      gap:10px;
+      background: #fbfcfe;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+    }
+    .stat{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      background:#fff;
+      padding: 10px 10px;
+      text-align:center;
+    }
+    .stat .k{
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom:6px;
+      font-weight:700;
+      letter-spacing:.5px;
+    }
+    .stat .v{
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .note{
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .sticky{
+      position: sticky;
+      bottom: 10px;
+      margin-top: 14px;
+      z-index: 10;
+    }
+    .sticky .btn{
+      border-radius: 16px;
+      padding: 14px 14px;
+      font-size: 15px;
+    }
+
+    @media (min-width: 520px){
+      .btn{width:auto}
+      .actions{justify-content:flex-start}
+      .sticky{bottom: 16px}
+      .hero{padding: 22px 20px}
+      form{padding: 14px 14px 6px}
+      .q{padding: 14px 10px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero" aria-label="Apresentação do Diagnóstico">
+      <h1>DIAGNÓSTICO DO PADRÃO EMOCIONAL</h1>
+      <p class="sub">Descubra qual padrão inconsciente está sabotando seus relacionamentos — mesmo depois da sua liberdade financeira.</p>
+
+      <p class="lead">Você conquistou independência…<br>
+      Mas continua repetindo o mesmo tipo de relação?</p>
+
+      <p class="lead">Talvez o problema não seja o homem.</p>
+      <p class="lead">Talvez seja o padrão emocional inconsciente que está guiando suas escolhas.</p>
+
+      <div class="block">
+        <h2>COMO RECEBER SUA DEVOLUTIVA PERSONALIZADA</h2>
+        <p>Após responder às perguntas abaixo, você envia o resultado para o WhatsApp e nossa equipe vai analisar as suas respostas.</p>
+        <p>Em seguida, você receberá: <b>seu padrão emocional identificado</b>, a <b>explicação detalhada</b> e o <b>primeiro passo concreto</b>.</p>
+        <span class="pill">Responda com sinceridade. Assinale apenas UMA alternativa por pergunta.</span>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="btnWhatsTop" type="button">Enviar para WhatsApp</button>
+          <button class="btn btn-ghost" id="btnClearTop" type="button">Limpar respostas</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Perguntas do Diagnóstico">
+      <div class="section-head">
+        <h3>PERGUNTAS DO DIAGNÓSTICO</h3>
+        <p class="hint">Marque 1 alternativa por pergunta.</p>
+      </div>
+
+      <form id="quiz" autocomplete="off">
+        <!-- Q1 -->
+        <div class="q">
+          <p class="q-title">1. Quando um homem começa a se afastar, você:</p>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q1" value="A"><span><b>A)</b> Sente ansiedade e tenta se esforçar mais para não perdê-lo</span></label>
+            <label class="opt"><input type="radio" name="q1" value="B"><span><b>B)</b> Finge que não se importa e se distancia também</span></label>
+            <label class="opt"><input type="radio" name="q1" value="C"><span><b>C)</b> Fica irritada e confronta</span></label>
+            <label class="opt"><input type="radio" name="q1" value="D"><span><b>D)</b> Sente uma dor antiga difícil de explicar</span></label>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q">
+          <p class="q-title">2. Em relacionamentos, seu maior medo é:</p>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q2" value="A"><span><b>A)</b> Não ser suficiente</span></label>
+            <label class="opt"><input type="radio" name="q2" value="B"><span><b>B)</b> Perder sua liberdade</span></label>
+            <label class="opt"><input type="radio" name="q2" value="C"><span><b>C)</b> Ser controlada</span></label>
+            <label class="opt"><input type="radio" name="q2" value="D"><span><b>D)</b> Ser abandonada emocionalmente</span></label>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q">
+          <p class="q-title">3. Quando um homem demonstra liderança, você tende a:</p>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q3" value="A"><span><b>A)</b> Se adaptar para agradar</span></label>
+            <label class="opt"><input type="radio" name="q3" value="B"><span><b>B)</b> Manter controle da situação</span></label>
+            <label class="opt"><input type="radio" name="q3" value="C"><span><b>C)</b> Desafiar ou testar</span></label>
+            <label class="opt"><input type="radio" name="q3" value="D"><span><b>D)</b> Sentir algo estranho que ativa memórias antigas</span></label>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q">
+          <p class="q-title">4. Você costuma:</p>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q4" value="A"><span><b>A)</b> Aceitar menos do que merece para não ficar sozinha</span></label>
+            <label class="opt"><input type="radio" name="q4" value="B"><span><b>B)</b> Evitar depender emocionalmente de alguém</span></label>
+            <label class="opt"><input type="radio" name="q4" value="C"><span><b>C)</b> Entrar em disputa quando sente que está perdendo espaço</span></label>
+            <label class="opt"><input type="radio" name="q4" value="D"><span><b>D)</b> Se envolver com homens parecidos com seu pai</span></label>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="q">
+          <p class="q-title">5. Em conflitos, sua reação mais comum é:</p>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q5" value="A"><span><b>A)</b> Culpar a si mesma</span></label>
+            <label class="opt"><input type="radio" name="q5" value="B"><span><b>B)</b> Se fechar emocionalmente</span></label>
+            <label class="opt"><input type="radio" name="q5" value="C"><span><b>C)</b> Atacar ou ironizar</span></label>
+            <label class="opt"><input type="radio" name="q5" value="D"><span><b>D)</b> Ficar profundamente magoada, como se fosse algo antigo</span></label>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="q">
+          <p class="q-title">6. No fundo, você sente que:</p>
+          <div class="options">
+            <label class="opt"><input type="radio" name="q6" value="A"><span><b>A)</b> Precisa provar que merece amor</span></label>
+            <label class="opt"><input type="radio" name="q6" value="B"><span><b>B)</b> Só pode contar consigo mesma</span></label>
+            <label class="opt"><input type="radio" name="q6" value="C"><span><b>C)</b> Homem não é totalmente confiável</span></label>
+            <label class="opt"><input type="radio" name="q6" value="D"><span><b>D)</b> Ainda existe algo não resolvido na sua história com seu pai</span></label>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="stats" aria-label="Contagem de respostas">
+            <div class="stat"><div class="k">A</div><div class="v" id="countA">0</div></div>
+            <div class="stat"><div class="k">B</div><div class="v" id="countB">0</div></div>
+            <div class="stat"><div class="k">C</div><div class="v" id="countC">0</div></div>
+            <div class="stat"><div class="k">D</div><div class="v" id="countD">0</div></div>
+          </div>
+
+          <p class="note">
+            Quando terminar, clique em <b>“Enviar para WhatsApp”</b>.
+            O texto vai pronto para você colar e enviar com seu resultado.
+          </p>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="btnWhatsBottom" type="button">Enviar para WhatsApp</button>
+            <button class="btn btn-ghost" id="btnClearBottom" type="button">Limpar respostas</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <div class="sticky" aria-label="Botão fixo no final">
+      <button class="btn btn-primary" id="btnSticky" type="button">Enviar para WhatsApp</button>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      // WhatsApp do Evandro (Brasil): +55 49 99811-0445
+      const WHATS_NUMBER = "5549998110445";
+
+      const quiz = document.getElementById("quiz");
+      const countA = document.getElementById("countA");
+      const countB = document.getElementById("countB");
+      const countC = document.getElementById("countC");
+      const countD = document.getElementById("countD");
+
+      function getCounts(){
+        const data = new FormData(quiz);
+        const counts = {A:0,B:0,C:0,D:0};
+        for (const [,v] of data.entries()){
+          if (counts[v] !== undefined) counts[v] += 1;
+        }
+        return counts;
+      }
+
+      function updateUI(){
+        const c = getCounts();
+        countA.textContent = c.A;
+        countB.textContent = c.B;
+        countC.textContent = c.C;
+        countD.textContent = c.D;
+      }
+
+      function allAnswered(){
+        // 6 perguntas
+        const data = new FormData(quiz);
+        let answered = 0;
+        for (let i=1;i<=6;i++){
+          if (data.get("q"+i)) answered++;
+        }
+        return answered === 6;
+      }
+
+      function buildMessage(){
+        const c = getCounts();
+        return [
+          "Olá! Fiz o DIAGNÓSTICO DO PADRÃO EMOCIONAL.",
+          "",
+          "Resultado: A" + c.A + " B" + c.B + " C" + c.C + " D" + c.D,
+          "",
+          "Quero receber minha devolutiva personalizada + o primeiro passo concreto."
+        ].join("\n");
+      }
+
+      function openWhatsApp(){
+        // Se não respondeu tudo, ainda deixa enviar, mas orienta
+        const msg = buildMessage();
+        const url = "https://wa.me/" + WHATS_NUMBER + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      function clearAll(){
+        quiz.reset();
+        updateUI();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // listeners
+      quiz.addEventListener("change", updateUI);
+
+      ["btnWhatsTop","btnWhatsBottom","btnSticky"].forEach(id=>{
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", openWhatsApp);
+      });
+
+      ["btnClearTop","btnClearBottom"].forEach(id=>{
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", clearAll);
+      });
+
+      // init
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
